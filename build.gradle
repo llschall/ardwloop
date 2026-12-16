@@ -32,6 +32,7 @@ kotlin {
 }
 
 test {
+    jvmArgs '--enable-native-access=ALL-UNNAMED'
     systemProperty 'test.setup', 'Allschwil'
     def folder = System.getProperty('user.dir')
     def path = Paths.get(folder).resolve('src/test/java/org/llschall/ardwloop/jni').toAbsolutePath().toString()
