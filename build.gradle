@@ -2,7 +2,7 @@
 import java.nio.file.Paths
 
 plugins {
-    id 'org.jetbrains.kotlin.jvm' version '2.4.10'
+    alias(libs.plugins.kotlin.jvm)
     id 'maven-publish'
     id 'signing'
 }
@@ -12,11 +12,10 @@ repositories {
 }
 
 dependencies {
-    // https://mvnrepository.com/artifact/com.fazecast/jSerialComm
-    implementation 'com.fazecast:jSerialComm:2.11.4'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    testImplementation platform('org.junit:junit-bom:5.11.4')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation libs.jserialcomm
+    testRuntimeOnly libs.junit.platform.launcher
+    testImplementation platform(libs.junit.bom)
+    testImplementation libs.junit.jupiter
 }
 
 java {
