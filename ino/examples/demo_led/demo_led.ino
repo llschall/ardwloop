@@ -17,7 +17,7 @@
 /*
  * Welcome to the Ardwloop Demo !
  *
- * Featuring Ardwloop 0.4.3
+ * Featuring Ardwloop 0.4.4
  *
  * More setup instructions are available in
  * https://llschall.github.io/ardwloop/demo
