@@ -44,7 +44,6 @@ public class ArdwloopStarter {
      */
     public static final int VERSION_INT = 1001;
 
-    private static final ArdwloopStarter INSTANCE = new ArdwloopStarter();
     ProgramContainer container;
 
     private IArdwPortSelector selector = new DefaultPortSelector();
@@ -53,19 +52,12 @@ public class ArdwloopStarter {
 
     private boolean retryConnection = true;
 
-    private ArdwloopStarter() {
-        // Singleton pattern
-    }
-
     /**
-     * Access the singleton instance
-     *
-     * @return The {@link ArdwloopStarter} instance that can be used to start the Arduino program.
+     * Main API entry point
      */
-    public static ArdwloopStarter get() {
-        return INSTANCE;
+    public ArdwloopStarter() {
+        // Make constructor public
     }
-
 
     /**
      * Sets the log level of the internal logger
@@ -113,7 +105,7 @@ public class ArdwloopStarter {
      * @return The {@link ArdwloopModel} created by starting the program
      */
     public ArdwloopModel start(IArdwProgram program, int baud, AbstractLoop... loops) {
-        return start(program, baud, ArdwloopStarter.get()::build, loops);
+        return start(program, baud, this::build, loops);
     }
 
     /**

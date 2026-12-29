@@ -41,7 +41,7 @@ class CheckSetup {
 
     void start() {
 
-        ArdwloopStarter.get().start(new IArdwProgram() {
+        new ArdwloopStarter().start(new IArdwProgram() {
             @Override
             public SerialData ardwSetup(SerialData s) {
 
