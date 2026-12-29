@@ -53,7 +53,8 @@ public class ArdwloopStarter {
     private boolean retryConnection = true;
 
     /**
-     * Main API entry point
+     * Main API entry point.
+     * Creates an {@link ArdwloopStarter} instance that can be used to start the Arduino program.
      */
     public ArdwloopStarter() {
         // Make constructor public
